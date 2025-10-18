@@ -1,0 +1,44 @@
+{
+  "name": "git@github.com",
+  "version": "1.0.0",
+  "description": "Hardhat project for deploying ConditionalTokens contract",
+  "main": "index.js",
+  "scripts": {
+    "dev:node": "hardhat node",
+    "build": "hardhat compile",
+    "clean": "hardhat clean",
+    "test": "hardhat test",
+    "test:coverage": "hardhat coverage",
+    "test:gas": "REPORT_GAS=true hardhat test",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "interact:local": "hardhat run scripts/interact.ts --network localhost",
+    "bet:local": "hardhat run scripts/bet.ts --network localhost",
+    "report:local": "hardhat run scripts/report.ts --network localhost",
+    "status:local": "hardhat run scripts/status.ts --network localhost"
+  },
+  "keywords": [
+    "hardhat",
+    "conditional-tokens",
+    "ethereum"
+  ],
+  "author": "",
+  "license": "LGPL-3.0",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@typechain/ethers-v6": "^0.5.1",
+    "@typechain/hardhat": "^9.1.0",
+    "@types/node": "^20.10.0",
+    "@types/prompt": "^1.1.9",
+    "hardhat": "^2.19.4",
+    "hardhat-ethernal": "^3.4.0",
+    "ts-node": "^10.9.2",
+    "typechain": "^8.3.2",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^3.4.2",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.9.2",
+    "prompt": "^1.3.0"
+  }
+}

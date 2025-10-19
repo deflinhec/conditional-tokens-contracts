@@ -1,5 +1,6 @@
 import { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-toolbox";
+import { bsc, bscTestnet, hardhat, localhost, polygon, polygonAmoy } from 'wagmi/chains';
 import * as dotenv from "dotenv";
 
 dotenv.config();
@@ -20,23 +21,35 @@ const config: HardhatUserConfig = {
   },
   networks: {
     hardhat: {
-      chainId: 31337,
+      chainId: hardhat.id,
     },
     localhost: {
-      url: "http://127.0.0.1:8545",
-      chainId: 31337,
+      url: localhost.rpcUrls.default.http[0],
+      chainId: hardhat.id,
     },
     'testnet-bsc': {
-      url: 'https://data-seed-prebsc-1-s1.binance.org:8545',
+      url: bscTestnet.rpcUrls.default.http[0],
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       gasPrice: 10000000000, // 10 gwei
-      chainId: 97,
+      chainId: bscTestnet.id,
     },
     'mainnet-bsc': {
-      url: 'https://bsc-dataseed.binance.org',
+      url: bsc.rpcUrls.default.http[0],
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       gasPrice: 3000000000, // 3 gwei
-      chainId: 56,
+      chainId: bsc.id,
+    },
+    'testnet-polygon': {
+      url: polygonAmoy.rpcUrls.default.http[0],
+      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      gasPrice: 10000000000, // 10 gwei
+      chainId: polygonAmoy.id,
+    },
+    'mainnet-polygon': {
+      url: polygon.rpcUrls.default.http[0],
+      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      gasPrice: 10000000000, // 10 gwei
+      chainId: polygon.id,
     },
   },
   paths: {
